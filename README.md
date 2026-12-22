@@ -1,6 +1,6 @@
 # Call Operations Dashboard
 
-Live demo: [https://operations-dashboard-c2v3.onrender.com]  
+Live demo: [LIVE LINK](https://operations-dashboard-c2v3.onrender.com)  
 
 A full-stack dashboard for reviewing calls handled by a fictional clinic voice assistant. The project is a hiring-assignment demonstration: all names, numbers, bookings, and transcripts are made up. It does not connect to real patients, telephony, or an AI service.
 
