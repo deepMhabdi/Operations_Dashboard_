@@ -2,17 +2,17 @@ import { dayjs, IST } from "../shared/dayjs";
 import type { Call } from "../shared/types";
 
 const HEADER = [
-  // "id",
+  "id",
   "callerName",
   "callerNumber",
-  "startTime",
+  "startTimeIST",
   "durationSec",
   "language",
   "outcome",
   "patientName",
   "service",
   "doctorName",
-  "appointmentTime",
+  "appointmentTimeIST",
 ];
 
 function formatIst(iso: string): string {
@@ -37,6 +37,7 @@ export function callsToCsv(calls: Call[]): string {
     ...calls.map((call) => {
       const booking = call.booking;
       const fields = [
+        call.id,
         call.callerName,
         call.callerNumber,
         formatIst(call.startTime),

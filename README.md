@@ -1,5 +1,8 @@
 # Call Operations Dashboard
 
+Live demo: <ADD_RENDER_URL>
+Demo video: <ADD_VIDEO_URL>
+
 A full stack demo dashboard for a clinic's AI voice assistant. All calls are fictional; the app uses no real AI, telephony provider, or database. It displays call outcomes and transcripts, supports filtering and reporting, and simulates new calls over Socket.IO.
 
 ## Features
@@ -23,7 +26,7 @@ A full stack demo dashboard for a clinic's AI voice assistant. All calls are fic
 
 ## Requirements and local setup
 
-Install Node.js 18 or newer and npm, then run:
+Install Node.js 20.19 or newer and npm, then run:
 
 ```bash
 npm install
@@ -65,12 +68,44 @@ See [PROJECT_GUIDE.md](PROJECT_GUIDE.md) for the phase-by-phase architecture and
 
 1. Push the repository to GitHub.
 2. In Render, create a Web Service from the repository, using its root directory.
-3. Set build command to `npm install && npm run build`.
+3. Set build command to `npm install --include=dev && npm run build`.
 4. Set start command to `npm start`.
-5. Deploy. Render supplies `PORT`; Express serves the client and API from the same service.
+5. Set environment variables `NODE_ENV=production` and `NODE_VERSION=22`. Render supplies `PORT`; Express serves the client and API from the same service.
 6. Open the generated URL. `/api/health` should return `{ "ok": true }`.
 
 No environment variables are required. This demo is in-memory, so data resets after restart or redeploy, and multiple instances do not share calls. A production system needs persistent storage and appropriate authentication, validation, CORS, and logging.
+
+## Design choices
+
+- The URL query string is the single source of truth for filters, sort, and page.
+- When a live call arrives, the current view is refetched instead of inserting a row. This keeps filters, sorting, pagination, and summary correct and avoids client-side duplicate insertion.
+- Summary and CSV export are computed on the server using the same shared filter function.
+- Dates are inclusive IST calendar days.
+- The Socket.IO client reconnects automatically and refetches the list after reconnecting.
+
+## AI tools used
+
+Cursor was used to generate the initial implementation phase by phase from `SPEC.md`. Claude was used for code review, debugging, and deployment help. All generated code was reviewed and tested by me.
+
+## Not finished / known limitations
+
+- In-memory data resets on restart.
+- Free Render hosting sleeps when idle, so the first load can be slow.
+- There is no authentication.
+- Live calls use generic transcripts.
+- The JavaScript bundle is large and is not code-split.
+- Automated tests are limited to filter logic; there are no UI tests.
+
+## With one more week
+
+- Add a persistent database.
+- Add authentication and roles.
+- Add UI and end-to-end tests with Playwright.
+- Add code-splitting.
+- Add server-side validation with a schema library.
+- Make live-call generation richer.
+- Run an accessibility audit.
+- Add follow-up status per call.
 
 ## Tests
 
