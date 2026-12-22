@@ -86,16 +86,6 @@ This project is configured as one Render Web Service. Express serves both the bu
 
 The service uses Render's free instance. Free services can sleep while idle, so the first request after inactivity may take longer. The app has no database; data resets whenever the server restarts or redeploys. No authentication is implemented.
 
-## Known limitations
-
-- Data is in memory and resets on restart.
-- Free Render hosting may sleep when idle, making the first load slow.
-- There is no authentication or role management.
-- Live calls use generic synthetic transcripts.
-- The JavaScript bundle is large and is not code-split.
-- Automated tests cover shared query and filter logic; UI and end-to-end tests are not included.
-
-
 ## Repository guide
 
 ```text
